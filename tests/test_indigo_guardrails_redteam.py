@@ -304,10 +304,10 @@ def test_redteam_mutate_y6_to_y7_exact_inchikey():
 # ============================================================
 # 9. 全链路版本号一致性校验 (0.8.0)
 # ============================================================
-def test_redteam_version_sync_0_8_0():
+def test_redteam_version_sync_0_8_1():
     repo_root = Path(__file__).resolve().parents[1]
-    assert molforge.__version__ == "0.8.0"
-    assert 'version = "0.8.0"' in (repo_root / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version="0.8.0"' in (repo_root / "setup.py").read_text(encoding="utf-8")
+    assert molforge.__version__ == "0.8.1"
+    assert 'version = "0.8.1"' in (repo_root / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'version="0.8.1"' in (repo_root / "setup.py").read_text(encoding="utf-8")
     pkg = json.loads((repo_root / "npm" / "package.json").read_text(encoding="utf-8"))
-    assert pkg["version"] == "0.8.0"
+    assert pkg["version"] == "0.8.1"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "molforge-pyqt"
-version = "0.8.0"
+version = "0.8.1"
 description = "MolForge PyQt6 desktop workbench (Indigo 1.49.0 Kekule engine, 5-gate zero-hallucination guardrails, polymer n-mer builder, OPV scaffolds, MCP 2.0)"
 readme = "README.md"
 license = { text = "Apache-2.0" }

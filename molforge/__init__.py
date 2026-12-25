@@ -15,5 +15,5 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-__version__ = "0.8.0"
+__version__ = "0.8.1"
 __app_name__ = "MolForge"

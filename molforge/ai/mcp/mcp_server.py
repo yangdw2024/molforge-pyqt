@@ -77,6 +77,8 @@ class MolForgeMCPServer:
         self._tools["mutate_from_scaffold"] = self._tool_mutate_from_scaffold
         self._tools["build_polymer_oligomer"] = self._tool_build_polymer_oligomer
         self._tools["enumerate_r_groups"] = self._tool_enumerate_r_groups
+        self._tools["run_mlip_optimize"] = self._tool_run_mlip_optimize
+        self._tools["probe_mlip_engines"] = self._tool_probe_mlip_engines
 
     def get_tool_definitions(self) -> List[Dict[str, Any]]:
         return [
@@ -428,6 +430,27 @@ class MolForgeMCPServer:
                         "max_products": {"type": "integer", "default": 32, "minimum": 1, "maximum": 64},
                     },
                     "required": ["core_smiles", "substituents"],
+                },
+            },
+            {
+                "name": "probe_mlip_engines",
+                "description": "探测本机可用的 MLIP 机器学习势函数与力场引擎（GFN-FF / GFN2-xTB / MMFF94s / UFF / AIMNet2 / MACE-OFF23 / MACE-MP-0b / Orb-v3 / UMA）。",
+                "inputSchema": {"type": "object", "properties": {}},
+            },
+            {
+                "name": "run_mlip_optimize",
+                "description": "使用 MLIP 机器学习势函数或经典力场对 SMILES 执行 3D 几何优化（支持 mmff94s/uff/gfnff/gfn2/aimnet2/mace_off/mace_mp/orb_v3/uma，未安装时诚实报错）。",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "smiles": {"type": "string"},
+                        "engine": {"type": "string", "default": "mmff94s"},
+                        "fmax": {"type": "number", "default": 0.05},
+                        "max_steps": {"type": "integer", "default": 200},
+                        "charge": {"type": "integer", "default": 0},
+                        "mult": {"type": "integer", "default": 1},
+                    },
+                    "required": ["smiles"],
                 },
             },
         ]
@@ -992,6 +1015,25 @@ class MolForgeMCPServer:
             "count": len(products),
             "products": products,
         }
+
+    def _tool_probe_mlip_engines(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        from ...domain.mlip_optimizer import probe_mlip_engines
+        return probe_mlip_engines()
+
+    def _tool_run_mlip_optimize(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        from ...domain.mlip_optimizer import optimize_smiles
+        smi = str(args.get("smiles", "")).strip()
+        if not smi:
+            return {"error": "smiles 不能为空"}
+        res = optimize_smiles(
+            smi,
+            engine=str(args.get("engine", "mmff94s")),
+            fmax=float(args.get("fmax", 0.05)),
+            max_steps=int(args.get("max_steps", 200)),
+            charge=int(args.get("charge", 0)),
+            mult=int(args.get("mult", 1)),
+        )
+        return res.to_dict()
 
     # ---------- JSON-RPC 2.0 协议主分发器 ----------
     def handle_request(self, req: Dict[str, Any]) -> Dict[str, Any]:
