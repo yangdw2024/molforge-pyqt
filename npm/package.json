@@ -1,12 +1,12 @@
 {
-  "name": "@yangdw2024/molforge",
+  "name": "@yangdw2024/molforge-pyqt",
   "version": "0.8.0",
-  "description": "Cross-platform CLI & Node.js wrapper for MolForge Studio: Unified molecular science workstation (2D sketcher, 3D modeler, quantum chemistry & MD, LLM assistant).",
+  "description": "Cross-platform CLI & Node.js wrapper for MolForge PyQt6 (Indigo 1.49.0 Kekule engine, 5-gate guardrails, polymer n-mer builder, OPV scaffolds, MCP 2.0).",
   "type": "module",
   "main": "index.js",
   "types": "index.d.ts",
   "bin": {
-    "molforge": "bin/molforge.js"
+    "molforge-pyqt": "bin/molforge.js"
   },
   "files": [
     "bin/",
@@ -31,12 +31,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yangdw2024/MolForge.git"
+    "url": "git+https://github.com/yangdw2024/molforge-pyqt.git"
   },
   "bugs": {
-    "url": "https://github.com/yangdw2024/MolForge/issues"
+    "url": "https://github.com/yangdw2024/molforge-pyqt/issues"
   },
-  "homepage": "https://github.com/yangdw2024/MolForge#readme",
+  "homepage": "https://github.com/yangdw2024/molforge-pyqt#readme",
   "engines": {
     "node": ">=18"
   },

@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "molforge-studio"
+name = "molforge-pyqt"
 version = "0.8.0"
-description = "MolForge Studio: Unified molecular science workstation (2D sketcher, 3D modeler, quantum chemistry & MD, LLM assistant)"
+description = "MolForge PyQt6 desktop workbench (Indigo 1.49.0 Kekule engine, 5-gate zero-hallucination guardrails, polymer n-mer builder, OPV scaffolds, MCP 2.0)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
@@ -60,13 +60,12 @@ all = [
 ]
 
 [project.scripts]
-molforge = "main:main"
-molforge-studio = "main:main"
+molforge-pyqt = "main:main"
 
 [project.urls]
-Homepage = "https://github.com/yangdw2024/MolForge"
-Repository = "https://github.com/yangdw2024/MolForge.git"
-Issues = "https://github.com/yangdw2024/MolForge/issues"
+Homepage = "https://github.com/yangdw2024/molforge-pyqt"
+Repository = "https://github.com/yangdw2024/molforge-pyqt.git"
+Issues = "https://github.com/yangdw2024/molforge-pyqt/issues"
 
 [tool.setuptools]
 py-modules = ["main"]

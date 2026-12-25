@@ -22,24 +22,27 @@ function findPython() {
     return { cmd: process.env.MOLFORGE_PYTHON, args: [] };
   }
 
-  // Probe Conda environment 'molforge-webengine'
-  const condaEnvs = [
-    'D:\\YDW\\Trae_Gromacs\\miniconda3\\envs\\molforge-webengine\\python.exe',
-    'C:\\ProgramData\\miniconda3\\envs\\molforge-webengine\\python.exe',
-    'D:\\miniconda3\\envs\\molforge-webengine\\python.exe'
-  ];
-  for (const cpy of condaEnvs) {
+  // Probe active Conda environment via CONDA_PREFIX (zero hardcoded local paths)
+  const condaCandidates = [];
+  if (process.env.CONDA_PREFIX) {
+    condaCandidates.push(
+      path.join(process.env.CONDA_PREFIX, 'python.exe'),
+      path.join(process.env.CONDA_PREFIX, 'bin', 'python3'),
+      path.join(process.env.CONDA_PREFIX, 'bin', 'python')
+    );
+  }
+  for (const cpy of condaCandidates) {
     if (fs.existsSync(cpy) && isHealthyPython(cpy)) {
       return { cmd: cpy, args: [] };
     }
   }
 
   // Windows standard Python installations
-  const localAppData = process.env.LOCALAPPDATA || 'C:\\Users\\Administrator\\AppData\\Local';
-  const py312 = path.join(localAppData, 'Programs', 'Python', 'Python312', 'python.exe');
+  const localAppData = process.env.LOCALAPPDATA || '';
+  const py312 = localAppData ? path.join(localAppData, 'Programs', 'Python', 'Python312', 'python.exe') : '';
 
   if (process.platform === 'win32') {
-    if (fs.existsSync(py312) && isHealthyPython(py312)) {
+    if (py312 && fs.existsSync(py312) && isHealthyPython(py312)) {
       return { cmd: py312, args: [] };
     }
     if (isHealthyPython('py', ['-3.12'])) {
