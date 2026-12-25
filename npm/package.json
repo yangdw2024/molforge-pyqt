@@ -1,6 +1,6 @@
 {
   "name": "@yangdw2024/molforge-pyqt",
-  "version": "0.8.1",,
+  "version": "0.8.1",
   "description": "Cross-platform CLI & Node.js wrapper for MolForge PyQt6 (Indigo 1.49.0 Kekule engine, 5-gate guardrails, polymer n-mer builder, OPV scaffolds, MCP 2.0).",
   "type": "module",
   "main": "index.js",
